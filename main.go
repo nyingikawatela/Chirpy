@@ -1,23 +1,15 @@
 package main
 
 import(
-	"fmt"
 	"net/http"
 )
 
 
 func main() {
-	mux := http.NewServeMux()
-
-	srv := &http.Server{
-		Addr:    ":8080",
-		Handler: mux,
+	mu := http.NewServeMux()
+	server := http.Server{
+		Handler: mu,
+		Addr: ":8080",
 	}
-
-	fmt.Println("A iniciar o servidor na porta :8080...")
-
-	err := srv.ListenAndServe()
-	if err != nil {
-		fmt.Printf("Erro ao iniciar o servidor: %s\n", err)
-	}
+	server.ListenAndServe()
 }
